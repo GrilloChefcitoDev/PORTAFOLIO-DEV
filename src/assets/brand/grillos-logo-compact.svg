@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none" role="img" aria-label="Grillos Studios — Emblema Compacto">
+  
+    <defs>
+      <clipPath id="clip_disc_color_compact">
+        <circle cx="60" cy="68" r="50.5"/>
+      </clipPath>
+    </defs>
+
+    <!-- Medallion Base -->
+    <circle cx="60" cy="68" r="52" fill="#0D100D"/>
+
+    <!-- Subtle kinetic speed arc inside disc -->
+    <path d="M 20 86 A 43 43 0 0 1 56 25" fill="none" stroke="#95E01E" stroke-width="2.2" stroke-linecap="round" opacity="0.45"/>
+
+    <!-- Folded Cricket Legs & Torso clipped cleanly to medallion -->
+    <g clip-path="url(#clip_disc_color_compact)">
+      <!-- Rear bent knee (left) -->
+      <path d="M 10 116 L 26 78 C 29 73, 35 73, 39 78 L 56 105 L 43 118 Z" fill="#54910F" stroke="#0B0E0B" stroke-width="2.6" stroke-linejoin="round"/>
+      <path d="M 26 78 C 29 74, 34 74, 37 78 L 46 93 L 34 91 Z" fill="#B7F53D" opacity="0.7"/>
+      <!-- Front folded arm sweeping forward -->
+      <path d="M 22 120 L 42 86 C 46 81, 52 81, 56 85 L 86 112 L 66 122 L 45 103 L 33 122 Z" fill="#8FD918" stroke="#0B0E0B" stroke-width="2.6" stroke-linejoin="round"/>
+      <!-- Right shoulder & neck anchor -->
+      <path d="M 60 88 L 78 96 C 85 99, 91 106, 94 117 L 78 120 L 62 100 Z" fill="#54910F" stroke="#0B0E0B" stroke-width="2.6" stroke-linejoin="round"/>
+    </g>
+
+    <!-- Crisp Outer Perimeter Ring -->
+    <circle cx="60" cy="68" r="52" fill="none" stroke="#95E01E" stroke-width="4.0"/>
+
+    <!-- Dynamic Sweeping Antennae (gracefully breaking the upper-right ring!) -->
+    <path d="M 59 42 C 65 18, 86 6, 111 13 C 93 13, 76 23, 66 44 Z" fill="#B7F53D" stroke="#0B0E0B" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M 73 46 C 84 25, 104 20, 122 33 C 107 27, 91 31, 79 49 Z" fill="#8FD918" stroke="#0B0E0B" stroke-width="2.2" stroke-linejoin="round"/>
+
+    <!-- Studio Headphone Band arching over cranium -->
+    <path d="M 38 60 C 39 38, 60 28, 79 39" fill="none" stroke="#2B322C" stroke-width="9.5" stroke-linecap="round"/>
+    <path d="M 39 58 C 40 40, 59 31, 75 40" fill="none" stroke="#6B786D" stroke-width="2.4" stroke-linecap="round" opacity="0.9"/>
+
+    <!-- Sleek Tapered Cricket Head (3/4 heroic stance, curved cheek & sharp snout) -->
+    <path d="M 51 43 C 62 39, 77 41, 90 50 C 97 56, 99 63, 94 74 C 90 83, 82 90, 75 93 C 67 90, 56 84, 49 77 C 44 68, 45 53, 51 43 Z" fill="#8FD918" stroke="#0B0E0B" stroke-width="2.8" stroke-linejoin="round"/>
+    <!-- Bright upper forehead & brow facet -->
+    <path d="M 53 45 C 63 41, 76 43, 89 51 C 82 55, 72 54, 60 49 Z" fill="#B7F53D"/>
+    <!-- Sculpted lower jaw shadow -->
+    <path d="M 51 76 C 59 83, 69 89, 75 91 C 81 88, 88 81, 92 74 C 84 80, 74 82, 58 74 Z" fill="#54910F"/>
+
+    <!-- Expressive Curved Almond Eyes (faithful to original mascot!) -->
+    <!-- Left main eye -->
+    <path d="M 57 52 C 67 55, 76 62, 78 74 C 71 76, 61 72, 56 64 C 54 59, 54 55, 57 52 Z" fill="#FFFFFF" stroke="#0B0E0B" stroke-width="2.8" stroke-linejoin="round"/>
+    <!-- Sleek brow shadow line on left eye -->
+    <path d="M 67 58 C 72 62, 75 67, 76 73 C 73 67, 70 62, 67 58 Z" fill="#0B0E0B"/>
+    <!-- Right foreshortened eye -->
+    <path d="M 88 57 C 93 55, 96 58, 95 65 C 94 71, 89 75, 85 75 C 84 68, 85 61, 88 57 Z" fill="#FFFFFF" stroke="#0B0E0B" stroke-width="2.5" stroke-linejoin="round"/>
+
+    <!-- Studio Headphone Earcup with Signature Lime Rim & Play Triangle (▶) -->
+    <g transform="rotate(-12 42 68)">
+      <rect x="27" y="50" width="25" height="35" rx="9" fill="#171C18" stroke="#0B0E0B" stroke-width="2.8"/>
+      <rect x="31" y="54.5" width="17" height="26" rx="6" fill="none" stroke="#95E01E" stroke-width="2.5"/>
+      <polygon points="36.2,61.5 45.2,67.5 36.2,73.5" fill="#95E01E"/>
+    </g>
+    
+</svg>

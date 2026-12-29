@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 472 118" fill="none" role="img" aria-label="Grillos Studios — Logotipo Horizontal (Fondo Claro)">
+  <g transform="translate(6, 1) scale(0.90)">
+    
+    <defs>
+      <clipPath id="clip_disc_color_hlight">
+        <circle cx="60" cy="68" r="50.5"/>
+      </clipPath>
+    </defs>
+
+    <!-- Medallion Base -->
+    <circle cx="60" cy="68" r="52" fill="#0D100D"/>
+
+    <!-- Subtle kinetic speed arc inside disc -->
+    <path d="M 20 86 A 43 43 0 0 1 56 25" fill="none" stroke="#95E01E" stroke-width="2.2" stroke-linecap="round" opacity="0.45"/>
+
+    <!-- Folded Cricket Legs & Torso clipped cleanly to medallion -->
+    <g clip-path="url(#clip_disc_color_hlight)">
+      <!-- Rear bent knee (left) -->
+      <path d="M 10 116 L 26 78 C 29 73, 35 73, 39 78 L 56 105 L 43 118 Z" fill="#54910F" stroke="#0B0E0B" stroke-width="2.6" stroke-linejoin="round"/>
+      <path d="M 26 78 C 29 74, 34 74, 37 78 L 46 93 L 34 91 Z" fill="#B7F53D" opacity="0.7"/>
+      <!-- Front folded arm sweeping forward -->
+      <path d="M 22 120 L 42 86 C 46 81, 52 81, 56 85 L 86 112 L 66 122 L 45 103 L 33 122 Z" fill="#8FD918" stroke="#0B0E0B" stroke-width="2.6" stroke-linejoin="round"/>
+      <!-- Right shoulder & neck anchor -->
+      <path d="M 60 88 L 78 96 C 85 99, 91 106, 94 117 L 78 120 L 62 100 Z" fill="#54910F" stroke="#0B0E0B" stroke-width="2.6" stroke-linejoin="round"/>
+    </g>
+
+    <!-- Crisp Outer Perimeter Ring -->
+    <circle cx="60" cy="68" r="52" fill="none" stroke="#95E01E" stroke-width="4.0"/>
+
+    <!-- Dynamic Sweeping Antennae (gracefully breaking the upper-right ring!) -->
+    <path d="M 59 42 C 65 18, 86 6, 111 13 C 93 13, 76 23, 66 44 Z" fill="#B7F53D" stroke="#0B0E0B" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M 73 46 C 84 25, 104 20, 122 33 C 107 27, 91 31, 79 49 Z" fill="#8FD918" stroke="#0B0E0B" stroke-width="2.2" stroke-linejoin="round"/>
+
+    <!-- Studio Headphone Band arching over cranium -->
+    <path d="M 38 60 C 39 38, 60 28, 79 39" fill="none" stroke="#2B322C" stroke-width="9.5" stroke-linecap="round"/>
+    <path d="M 39 58 C 40 40, 59 31, 75 40" fill="none" stroke="#6B786D" stroke-width="2.4" stroke-linecap="round" opacity="0.9"/>
+
+    <!-- Sleek Tapered Cricket Head (3/4 heroic stance, curved cheek & sharp snout) -->
+    <path d="M 51 43 C 62 39, 77 41, 90 50 C 97 56, 99 63, 94 74 C 90 83, 82 90, 75 93 C 67 90, 56 84, 49 77 C 44 68, 45 53, 51 43 Z" fill="#8FD918" stroke="#0B0E0B" stroke-width="2.8" stroke-linejoin="round"/>
+    <!-- Bright upper forehead & brow facet -->
+    <path d="M 53 45 C 63 41, 76 43, 89 51 C 82 55, 72 54, 60 49 Z" fill="#B7F53D"/>
+    <!-- Sculpted lower jaw shadow -->
+    <path d="M 51 76 C 59 83, 69 89, 75 91 C 81 88, 88 81, 92 74 C 84 80, 74 82, 58 74 Z" fill="#54910F"/>
+
+    <!-- Expressive Curved Almond Eyes (faithful to original mascot!) -->
+    <!-- Left main eye -->
+    <path d="M 57 52 C 67 55, 76 62, 78 74 C 71 76, 61 72, 56 64 C 54 59, 54 55, 57 52 Z" fill="#FFFFFF" stroke="#0B0E0B" stroke-width="2.8" stroke-linejoin="round"/>
+    <!-- Sleek brow shadow line on left eye -->
+    <path d="M 67 58 C 72 62, 75 67, 76 73 C 73 67, 70 62, 67 58 Z" fill="#0B0E0B"/>
+    <!-- Right foreshortened eye -->
+    <path d="M 88 57 C 93 55, 96 58, 95 65 C 94 71, 89 75, 85 75 C 84 68, 85 61, 88 57 Z" fill="#FFFFFF" stroke="#0B0E0B" stroke-width="2.5" stroke-linejoin="round"/>
+
+    <!-- Studio Headphone Earcup with Signature Lime Rim & Play Triangle (▶) -->
+    <g transform="rotate(-12 42 68)">
+      <rect x="27" y="50" width="25" height="35" rx="9" fill="#171C18" stroke="#0B0E0B" stroke-width="2.8"/>
+      <rect x="31" y="54.5" width="17" height="26" rx="6" fill="none" stroke="#95E01E" stroke-width="2.5"/>
+      <polygon points="36.2,61.5 45.2,67.5 36.2,73.5" fill="#95E01E"/>
+    </g>
+    
+  </g>
+  <g transform="translate(132, 16)">
+    
+    <g transform="translate(8, 10) skewX(-9)">
+      <!-- G -->
+      <path d="M 42 11 H 16 C 10 11, 8 14, 8 19 V 29 C 8 34, 10 37, 16 37 H 34 V 27 H 22 V 20 H 43 V 38 C 43 43, 39 46, 33 46 H 14 C 5 46, 0 41, 0 32 V 16 C 0 7, 5 2, 14 2 H 42 Z" fill="#111511"/>
+
+      <!-- R -->
+      <path d="M 52 2 H 80 C 88 2, 93 7, 93 15 V 17 C 93 23, 89 27, 83 29 L 94 46 H 82 L 72 30 H 61 V 46 H 52 Z M 61 10 V 22 H 78 C 81 22, 83 20, 83 17 V 15 C 83 12, 81 10, 78 10 Z" fill="#111511"/>
+
+      <!-- I -->
+      <rect x="103" y="2" width="10" height="44" rx="1.5" fill="#111511"/>
+
+      <!-- L -->
+      <path d="M 124 2 H 134 V 37 H 158 V 46 H 124 Z" fill="#111511"/>
+
+      <!-- L -->
+      <path d="M 166 2 H 176 V 37 H 200 V 46 H 166 Z" fill="#111511"/>
+
+      <!-- O with Signature Lime Play Triangle Inside -->
+      <path fill-rule="evenodd" d="M 222 2 H 242 C 251 2, 256 7, 256 16 V 32 C 256 41, 251 46, 242 46 H 222 C 213 46, 208 41, 208 32 V 16 C 208 7, 213 2, 222 2 Z M 223 11 C 219 11, 218 13, 218 17 V 31 C 218 35, 219 37, 223 37 H 241 C 245 37, 246 35, 246 31 V 17 C 246 13, 245 11, 241 11 Z" fill="#111511"/>
+      <polygon points="227,16.5 241,24 227,31.5" fill="#85CC16"/>
+
+      <!-- S -->
+      <path d="M 278 2 H 307 V 11 H 279 C 276 11, 275 12.5, 275 15 C 275 17.5, 276 19, 279 19 H 295 C 304 19, 309 24, 309 32.5 C 309 41, 304 46, 295 46 H 265 V 37 H 294 C 297 37, 299 35.5, 299 32.5 C 299 29.5, 297 28, 294 28 H 278 C 269 28, 265 23, 265 15 C 265 7, 270 2, 278 2 Z" fill="#111511"/>
+    </g>
+
+    <!-- Tapered Flanking Rules + Spaced STUDIOS -->
+    <polygon points="3,73 48,71.2 48,74.8" fill="#356B08"/>
+    <polygon points="315,73 270,71.2 270,74.8" fill="#356B08"/>
+
+    <!-- Crisp Geometric Vector 'S T U D I O S' -->
+    <g transform="translate(64, 65) skewX(-6)" fill="#356B08">
+      <!-- S -->
+      <path d="M 3 0 H 16 V 3 H 4.5 C 3.5 3, 3 3.6, 3 4.5 C 3 5.4, 3.5 6, 4.5 6 H 12.5 C 15.5 6, 17 7.6, 17 10.5 C 17 13.5, 15.4 15, 12.5 15 H 0 V 12 H 12 C 13 12, 13.6 11.4, 13.6 10.5 C 13.6 9.5, 13 9, 12 9 H 4 C 1.3 9, 0 7.4, 0 4.5 C 0 1.6, 1.4 0, 3 0 Z"/>
+      <!-- T -->
+      <path d="M 30 0 H 47 V 3 H 40.3 V 15 H 36.7 V 3 H 30 Z"/>
+      <!-- U -->
+      <path d="M 60 0 H 63.6 V 10.2 C 63.6 11.4, 64.4 12, 65.8 12 H 71.2 C 72.6 12, 73.4 11.4, 73.4 10.2 V 0 H 77 V 10.5 C 77 13.5, 75 15, 71.5 15 H 65.5 C 62 15, 60 13.5, 60 10.5 Z"/>
+      <!-- D -->
+      <path fill-rule="evenodd" d="M 91 0 H 102 C 106 0, 108.5 2.5, 108.5 6.2 V 8.8 C 108.5 12.5, 106 15, 102 15 H 91 Z M 94.6 3 V 12 H 101.6 C 103.8 12, 105 10.9, 105 8.8 V 6.2 C 105 4.1, 103.8 3, 101.6 3 Z"/>
+      <!-- I -->
+      <rect x="122" y="0" width="3.8" height="15" rx="0.6"/>
+      <!-- O -->
+      <path fill-rule="evenodd" d="M 143 0 H 150 C 153.8 0, 156 2.2, 156 5.8 V 9.2 C 156 12.8, 153.8 15, 150 15 H 143 C 139.2 15, 137 12.8, 137 9.2 V 5.8 C 137 2.2, 139.2 0, 143 0 Z M 143.5 3 C 141.6 3, 140.6 4, 140.6 5.8 V 9.2 C 140.6 11, 141.6 12, 143.5 12 H 149.5 C 151.4 12, 152.4 11, 152.4 9.2 V 5.8 C 152.4 4, 151.4 3, 149.5 3 Z"/>
+      <!-- S -->
+      <path d="M 171 0 H 184 V 3 H 172.5 C 171.5 3, 171 3.6, 171 4.5 C 171 5.4, 171.5 6, 172.5 6 H 180.5 C 183.5 6, 185 7.6, 185 10.5 C 185 13.5, 183.4 15, 180.5 15 H 168 V 12 H 180 C 181 12, 181.6 11.4, 181.6 10.5 C 181.6 9.5, 181 9, 180 9 H 172 C 169.3 9, 168 7.4, 168 4.5 C 168 1.6, 169.4 0, 171 0 Z"/>
+    </g>
+    
+  </g>
+</svg>

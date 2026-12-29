@@ -1,2 +1,15 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# Explicitly declare binary multimedia & document assets
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.ico binary
+*.mp3 binary
+*.mp4 binary
+*.glb binary
+*.pdf binary
+*.docx binary
+*.bbmodel text eol=lf

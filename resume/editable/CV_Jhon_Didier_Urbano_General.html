@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>CV_Jhon_Didier_Urbano_General — Jhon Didier Urbano Hernández</title>
+<style>
+  @page { size: letter; margin: 9.5mm 12.5mm; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', Inter, Arial, sans-serif;
+    color: #16181c;
+    margin: 0;
+    padding: 0;
+    font-size: 8.45pt;
+    line-height: 1.24;
+    background: #ffffff;
+  }
+  header {
+    border-bottom: 2.5px solid #0D100D;
+    padding-bottom: 5px;
+    margin-bottom: 6.5px;
+  }
+  h1 {
+    margin: 0;
+    font-size: 15.6pt;
+    letter-spacing: 0.01em;
+    color: #111111;
+  }
+  .role {
+    margin: 2px 0 3px;
+    font-size: 9.1pt;
+    font-weight: 600;
+    color: #356B08;
+  }
+  .contact {
+    margin: 0;
+    font-size: 8pt;
+    line-height: 1.3;
+    color: #373c44;
+  }
+  h2 {
+    margin: 7px 0 3px;
+    font-size: 8.9pt;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #356B08;
+    border-bottom: 1px solid #d7d4cc;
+    padding-bottom: 1.5px;
+  }
+  p { margin: 0 0 3px; }
+  .entry { margin-bottom: 4.5px; page-break-inside: avoid; }
+  .entry-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+  }
+  .entry-title { font-weight: 700; font-size: 8.8pt; color: #111111; }
+  .entry-meta { font-size: 7.8pt; color: #525760; white-space: nowrap; }
+  ul { margin: 1.5px 0 0 14px; padding: 0; }
+  li { margin-bottom: 1.1px; }
+  .skill-line { margin: 0 0 2.6px; font-size: 8.35pt; }
+  .edu-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 2.2px;
+    font-size: 8.35pt;
+  }
+</style>
+</head>
+<body>
+  <header>
+    <h1>JHON DIDIER URBANO HERNÁNDEZ</h1>
+    <p class="role">Estudiante de Ingeniería Multimedia (7.º semestre) · Experiencias Interactivas, Videojuegos y Web</p>
+    <p class="contact">Cali, Colombia · +57 322 540 2024 · jeiron122@outlook.es<br>grillosstudio.itch.io · github.com/GrilloChefcitoDev · linkedin.com/in/jhon-didier-urbano-hernandez-2447b439a</p>
+  </header>
+
+  <section>
+    <h2>Perfil Profesional</h2>
+    <p>Estudiante de 7.º semestre de Ingeniería Multimedia en la Universidad de San Buenaventura Cali con experiencia aplicada en desarrollo de videojuegos 2D/3D, aplicaciones web interactivas (React, JavaScript, Three.js, Node.js/WebSockets) y diseño visual y narrativo. Reconocido dos veces con el 1.er puesto en Creatividad en la Cali Game Jam y participante del proyecto internacional Play for Change (USB Cali × UVM México). Combino sensibilidad artística con rigor técnico (71 pruebas unitarias verificadas) y prototipado rápido asistido por IA.</p>
+  </section>
+
+  <section>
+    <h2>Proyectos Destacados y Experiencia Colaborativa</h2>
+    
+        <div class="entry">
+          <div class="entry-head">
+            <span class="entry-title">EMO-SHIFT TRAVEL — El Andén Cero (Demo Beta · Propiedad Intelectual Original)</span>
+            <span class="entry-meta">2026 | grillosstudio.itch.io/emo-shift-travel-demo</span>
+          </div>
+          <ul><li>Concebí la narrativa, One-Page GDD, dirección visual pixel art (369 sprites y 22 retratos) y mecánica de cambio emocional que altera físicas del entorno.</li><li>Desarrollé un motor 2D modular en HTML5 Canvas (960×540, 60 Hz, 56 módulos JS verificados sin errores de sintaxis) con 3 niveles jugables, combate contra jefe, controles reasignables y servidor local en Node.js.</li></ul>
+        </div>
+        <div class="entry">
+          <div class="entry-head">
+            <span class="entry-title">DEXORIUM — Arena Táctica Multijugador Online (v4.21 Responsive · Proyecto Educativo)</span>
+            <span class="entry-meta">2026 | dexorium.vercel.app</span>
+          </div>
+          <ul><li>Desarrollé aplicación web multijugador (1v1, Dúos y Espectador) con React 18, Vite y servidor autoritativo en Node.js + WebSockets para validar reglas de combate sin desincronización.</li><li>Implementé integración con PokéAPI con respaldo offline completo, iteré la identidad visual (logo V1 a V3) y verifiqué 58 pruebas unitarias (58/58 aprobadas con node --test).</li></ul>
+        </div>
+        <div class="entry">
+          <div class="entry-head">
+            <span class="entry-title">Striker's Gambit / Chestgoal Gambit (Estrategia 3D Ajedrez-Fútbol)</span>
+            <span class="entry-meta">2026 | grillosstudio.itch.io/chestgoal-gambit</span>
+          </div>
+          <ul><li>Construí un híbrido táctico 3D en Three.js, React 19, TypeScript y Tailwind CSS v4 con reglas de movimiento tipo ajedrez, analítica de formaciones y compilación web autónoma publicada en itch.io.</li><li>Definí arquitectura backend en Express/WebSockets y especificación de seguridad en Firestore (firestore.rules + 12 escenarios adversariales documentados).</li></ul>
+        </div>
+        <div class="entry">
+          <div class="entry-head">
+            <span class="entry-title">Ben 10: Omnitrix Battle — Control Gestual con Visión por Computador (Proyecto Universitario)</span>
+            <span class="entry-meta">2026 | ben10-omnitrix-battle.vercel.app</span>
+          </div>
+          <ul><li>Integré MediaPipe HandLandmarker, React 18 y Three.js (@react-three/fiber, modelo .glb animado) para controlar dial y combate contra 5 jefes mediante 6 gestos en tiempo real y soporte completo de teclado.</li><li>Diseñé una máquina de estados finitos con histéresis y rearme neutral, Laboratorio de Gestos interactivo y suite de 13 pruebas unitarias (13/13 aprobadas).</li></ul>
+        </div>
+        <div class="entry">
+          <div class="entry-head">
+            <span class="entry-title">Cali Game Jam (2 ediciones) & Bootcamp Internacional Play for Change</span>
+            <span class="entry-meta">2024 – 2025 | Equipos Multidisciplinarios</span>
+          </div>
+          <ul><li>Aporté arte 2D, narrativa y diseño de mecánicas en Bugs A Light y El Cerro Invertido, obteniendo 1.er puesto en Creatividad en ambas ediciones (Word Games) y 3.º y 5.º lugar general.</li><li>Colaboré en PlayForChange (USB Cali × UVM México) bajo metodologías ágiles y fui autor seleccionado en la antología digital de microrrelatos USB Cali («Pasantía en delirio»).</li></ul>
+        </div>
+  </section>
+
+  <section>
+    <h2>Habilidades Técnicas y Creativas</h2>
+    <p class="skill-line"><strong>Experiencia aplicada:</strong> JavaScript (ES6+), HTML5 Canvas, CSS3, React 18/19, Vite, Node.js, WebSockets (ws), Three.js, MediaPipe, Pruebas unitarias (node --test), Game Design & Narrativa, Pixel Art, Adobe Illustrator, CorelDRAW, Krita, Clip Studio Paint, Prototipado rápido asistido por IA.</p><p class="skill-line"><strong>En desarrollo:</strong> TypeScript, Tailwind CSS v4, Unity 6 (C#), prototipo escritorio Node.js + C# + Discord OAuth2 (Flextech 7.0, no lanzado), Blender (glTF/GLB), Minecraft Fabric 1.20.1 / GeckoLib (Java 17), SQL relacional, Firestore Rules, Premiere/After Effects y Fotografía DSLR.</p><p class="skill-line"><strong>Fundamentos:</strong> Git/GitHub en flujo colaborativo, Figma / Wireframing UX, Metodologías ágiles (Scrum/Kanban).</p>
+  </section>
+
+  <section>
+    <h2>Formación Académica y Certificaciones</h2>
+    <div class="edu-row">
+      <span><strong>Ingeniería Multimedia (Pregrado — 7.º semestre en curso)</strong> · Universidad de San Buenaventura Cali</span>
+      <span class="entry-meta">En curso</span>
+    </div>
+    <div class="edu-row">
+      <span><strong>Bootcamp Internacional PlayForChange</strong> · Universidad de San Buenaventura Cali × Universidad del Valle de México</span>
+      <span class="entry-meta">Ago – Oct 2025</span>
+    </div>
+    <div class="edu-row">
+      <span><strong>Residencia de Cómic, Dibujo y Bases de Risografía</strong> · Entreviñetas («de todas formas», Buenaventura · apoyo Embajada de Francia)</span>
+      <span class="entry-meta">Sep – Oct 2023</span>
+    </div>
+    <div class="edu-row">
+      <span><strong>Curso de CorelDRAW y Herramientas Vectoriales</strong> · Servicio Nacional de Aprendizaje (SENA)</span>
+      <span class="entry-meta">May 2022 – May 2023</span>
+    </div>
+    <div class="edu-row">
+      <span><strong>Aprendizaje en Lengua Extranjera (Inglés A1–A2)</strong> · Servicio Nacional de Aprendizaje (SENA)</span>
+      <span class="entry-meta">May 2022 – May 2023</span>
+    </div>
+    <div class="edu-row">
+      <span><strong>Bachiller con enfoque pedagógico y didáctico</strong> · Escuela Normal Superior Juan de Ladrilleros, Buenaventura</span>
+      <span class="entry-meta">Completado</span>
+    </div>
+  </section>
+
+  <section>
+    <h2>Idiomas</h2>
+    <p class="skill-line"><strong>Español:</strong> Nativo · <strong>Inglés:</strong> Intermedio (cursando Nivel 8 universitario USB Cali; formación previa SENA A1–A2; certificación internacional por confirmar).</p>
+  </section>
+</body>
+</html>
