@@ -54,7 +54,7 @@ const LABELS = ['▶', '3D', 'UI', 'JS', 'ART', 'SFX'];
 const BEST_KEY = 'grillos-pulse-best-v2';
 const GOAL_SCORE = 1000;
 
-export function GrilloArcadeGame() {
+export function GrilloArcadeGame({ embedded = false }: { embedded?: boolean }) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const [gameState, setGameState] = useState<GamePhase>('idle');
   const [score, setScore] = useState(0);
@@ -779,39 +779,29 @@ export function GrilloArcadeGame() {
     return () => window.cancelAnimationFrame(rafId);
   }, [addNote, best, burst, commitBest, playTone, reducedMotion]);
 
-  return (
-    <section className="section" id="arcade" aria-labelledby="arcade-heading">
-      <div className="container">
-        <div className="section-head reveal">
-          <div>
-            <p className="kicker">04 / LABORATORIO INTERACTIVO · MINIJUEGO ORIGINAL (OPCIONAL)</p>
-            <h2 id="arcade-heading" className="section-title">
-              Grillo Pulse — Mecánica interactiva en Canvas 2D
-            </h2>
-          </div>
+  const body = (
+    <>
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem', alignItems: 'center', marginTop: embedded ? '0.85rem' : 0 }}>
+        <span className="arcade-stat">
+          FASE <strong>{endless ? '∞' : `${stage}/3`}</strong>
+        </span>
+        <span className="arcade-stat" aria-label={`Escudos restantes: ${shields}`}>
+          <Shield size={13} aria-hidden="true" />
+          <strong>{shields}/2</strong>
+        </span>
+        <span className="arcade-stat">
+          PUNTOS <strong>{score}</strong>
+        </span>
+        <span className="arcade-stat">
+          COMBO <strong>×{combo}</strong>
+        </span>
+        <span className="arcade-stat">
+          <Trophy size={13} aria-hidden="true" />
+          <strong>{best}</strong>
+        </span>
+      </div>
 
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem', alignItems: 'center' }}>
-            <span className="arcade-stat">
-              FASE <strong>{endless ? '∞' : `${stage}/3`}</strong>
-            </span>
-            <span className="arcade-stat" aria-label={`Escudos restantes: ${shields}`}>
-              <Shield size={13} aria-hidden="true" />
-              <strong>{shields}/2</strong>
-            </span>
-            <span className="arcade-stat">
-              PUNTOS <strong>{score}</strong>
-            </span>
-            <span className="arcade-stat">
-              COMBO <strong>×{combo}</strong>
-            </span>
-            <span className="arcade-stat">
-              <Trophy size={13} aria-hidden="true" />
-              <strong>{best}</strong>
-            </span>
-          </div>
-        </div>
-
-        <div className="arcade-shell reveal">
+      <div className="arcade-shell">
           {/* Guía visual clara y fiel a los controles reales */}
           {showHelp && (
             <div className="arcade-guide" aria-label="Cómo jugar Grillo Pulse">
@@ -962,6 +952,18 @@ export function GrilloArcadeGame() {
             </div>
           </div>
         </div>
+    </>
+  );
+
+  if (embedded) return body;
+
+  return (
+    <section className="section" id="arcade" aria-labelledby="arcade-heading">
+      <div className="container">
+        <h2 id="arcade-heading" className="section-title" style={{ marginBottom: '1rem' }}>
+          Grillo Pulse — Minijuego Canvas 2D
+        </h2>
+        {body}
       </div>
     </section>
   );

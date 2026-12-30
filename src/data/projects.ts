@@ -22,8 +22,8 @@ export const FEATURED_PROJECTS: PortfolioProject[] = [
     shortDesc: 'Plataformero 2D original donde cada emoción altera las físicas del escenario y abre nuevas rutas.',
     verifiedMetric: 'Demo Beta jugable (3 niveles + jefe) · 57/57 módulos JS verificados · 369 sprites',
     tags: ['HTML5 Canvas', 'Pixel Art', 'Game Design'],
-    coverImage: assetUrl('images/projects/emoshift-crest.webp'),
-    coverAlt: 'Emblema oficial de EMO-SHIFT TRAVEL por Grillos Studios',
+    coverImage: assetUrl('images/projects/emoshift-boss-l6.webp'),
+    coverAlt: 'Captura real de combate contra el jefe Guardián del Silencio en EMO-SHIFT TRAVEL',
     gallery: [
       {
         src: assetUrl('images/projects/emoshift-boss-l6.webp'),

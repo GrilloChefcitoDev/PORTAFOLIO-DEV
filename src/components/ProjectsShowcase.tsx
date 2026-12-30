@@ -9,26 +9,136 @@ interface ProjectsShowcaseProps {
   onOpen3D: (modelId: string) => void;
 }
 
+const STORY_GAME_SLUGS = new Set(['emo-shift-travel', 'chestgoal-gambit', 'cali-game-jam']);
+
+function ProjectCard({
+  project,
+  onOpenProject,
+  onOpen3D,
+}: {
+  project: PortfolioProject;
+  onOpenProject: (project: PortfolioProject) => void;
+  onOpen3D: (modelId: string) => void;
+}) {
+  const useContain =
+    project.slug === 'flextech-prototype' ||
+    project.slug === 'ben10-minecraft-mod' ||
+    project.slug === 'dexorium';
+
+  return (
+    <article className="project-card">
+      <button
+        type="button"
+        className={`project-cover-btn ${useContain ? 'fit-contain' : ''}`}
+        onClick={() => onOpenProject(project)}
+        aria-label={`Ver detalles de ${project.title}`}
+      >
+        <img src={project.coverImage} alt={project.coverAlt} loading="lazy" decoding="async" />
+      </button>
+
+      <div className="project-body">
+        <div className="project-meta-row">
+          <span className="project-cat">
+            {project.categoryLabel} · {project.year}
+          </span>
+          <span className={statusClassName(project.status)}>{project.status}</span>
+        </div>
+
+        <h3 className="project-name">{project.title}</h3>
+        <p className="project-desc">{project.shortDesc}</p>
+        <p className="project-role">
+          <strong>Mi aporte:</strong> {project.role}
+        </p>
+
+        <div className="project-actions">
+          <button
+            type="button"
+            className="btn btn-ghost"
+            onClick={() => onOpenProject(project)}
+          >
+            Ver resumen
+            <ArrowUpRight size={14} aria-hidden="true" />
+          </button>
+
+          {project.playUrl && (
+            <a
+              href={project.playUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="accent-link"
+            >
+              <Gamepad2 size={14} aria-hidden="true" />
+              itch.io
+            </a>
+          )}
+
+          {project.liveUrl && (
+            <a
+              href={project.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="accent-link"
+            >
+              <Globe size={14} aria-hidden="true" />
+              {project.playUrl ? 'Presskit' : 'Demo'}
+            </a>
+          )}
+
+          {project.repoUrl && (
+            <a
+              href={project.repoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="accent-link"
+            >
+              <Code2 size={14} aria-hidden="true" />
+              GitHub
+            </a>
+          )}
+
+          {project.model3dId && (
+            <button
+              type="button"
+              className="accent-link"
+              style={{ background: 'none', border: 0 }}
+              onClick={() => onOpen3D(project.model3dId!)}
+            >
+              <Box size={14} aria-hidden="true" />
+              3D
+            </button>
+          )}
+        </div>
+      </div>
+    </article>
+  );
+}
+
 export function ProjectsShowcase({ onOpenProject, onOpen3D }: ProjectsShowcaseProps) {
   const [filter, setFilter] = useState<ProjectCategory>('todos');
 
-  const items =
+  const filtered =
     filter === 'todos'
       ? FEATURED_PROJECTS
       : FEATURED_PROJECTS.filter((p) => p.categories.includes(filter));
 
+  const groupGames = FEATURED_PROJECTS.filter((p) => STORY_GAME_SLUGS.has(p.slug));
+  const groupTech = FEATURED_PROJECTS.filter((p) => !STORY_GAME_SLUGS.has(p.slug));
+
   return (
-    <section className="section section-subtle" id="proyectos" aria-labelledby="projects-heading">
+    <section className="section section-alt" id="proyectos" aria-labelledby="projects-heading">
       <div className="container">
         <div className="section-head">
           <div>
-            <p className="kicker">01 / PROYECTOS DESTACADOS</p>
+            <p className="kicker">PROYECTOS SELECCIONADOS</p>
             <h2 id="projects-heading" className="section-title">
-              Trabajo seleccionado
+              Trabajo real y verificable
             </h2>
+            <p className="section-lead">
+              Videojuegos propios, aplicaciones web interactivas y prototipos técnicos con acceso directo a demos y código.
+            </p>
           </div>
 
-          <div className="pills" role="group" aria-label="Filtrar proyectos" style={{ marginBottom: 0 }}>
+          <div className="pills" role="group" aria-label="Filtrar proyectos">
             {PROJECT_FILTERS.map((f) => (
               <button
                 key={f.id}
@@ -43,106 +153,29 @@ export function ProjectsShowcase({ onOpenProject, onOpen3D }: ProjectsShowcasePr
           </div>
         </div>
 
-        <div className="projects-grid">
-          {items.map((project, idx) => (
-            <article
-              key={project.slug}
-              className="project-card spotlight-card card-enter"
-              style={{ ['--stagger' as string]: `${Math.min(idx * 50, 220)}ms` }}
-              onPointerMove={(e) => {
-                const rect = e.currentTarget.getBoundingClientRect();
-                e.currentTarget.style.setProperty('--mx', `${e.clientX - rect.left}px`);
-                e.currentTarget.style.setProperty('--my', `${e.clientY - rect.top}px`);
-              }}
-            >
-              <button
-                type="button"
-                className="project-cover-btn"
-                onClick={() => onOpenProject(project)}
-                aria-label={`Explorar proyecto ${project.title}`}
-              >
-                <img src={project.coverImage} alt={project.coverAlt} loading="lazy" decoding="async" />
-              </button>
+        {filter === 'todos' ? (
+          <>
+            <h3 className="group-heading">Videojuegos, Narrativa y Mundos Originales</h3>
+            <div className="projects-grid-3">
+              {groupGames.map((p) => (
+                <ProjectCard key={p.slug} project={p} onOpenProject={onOpenProject} onOpen3D={onOpen3D} />
+              ))}
+            </div>
 
-              <div className="project-body">
-                <div className="project-top-meta">
-                  <span className="project-cat">
-                    {project.categoryLabel} · {project.year}
-                  </span>
-                  <span className={statusClassName(project.status)}>{project.status}</span>
-                </div>
-
-                <h3 className="project-name">{project.title}</h3>
-                <p className="project-desc">{project.shortDesc}</p>
-
-                <div className="project-footer">
-                  <button
-                    type="button"
-                    className="btn btn-primary"
-                    style={{ minHeight: '40px', padding: '0.45rem 0.95rem', fontSize: '0.86rem' }}
-                    onClick={() => onOpenProject(project)}
-                  >
-                    Explorar proyecto
-                    <ArrowUpRight size={15} aria-hidden="true" />
-                  </button>
-
-                  <div className="project-quick-links">
-                    {project.playUrl && (
-                      <a
-                        href={project.playUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="btn btn-ghost"
-                        style={{ minHeight: '38px' }}
-                        aria-label={`${project.playLabel ?? 'Jugar en itch.io'} de ${project.title}`}
-                      >
-                        <Gamepad2 size={14} aria-hidden="true" />
-                        itch.io
-                      </a>
-                    )}
-                    {project.liveUrl && (
-                      <a
-                        href={project.liveUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="btn btn-ghost"
-                        style={{ minHeight: '38px' }}
-                        aria-label={`${project.liveLabel ?? 'Demo en vivo'} de ${project.title}`}
-                      >
-                        <Globe size={14} aria-hidden="true" />
-                        {project.playUrl ? 'Presskit' : 'En vivo'}
-                      </a>
-                    )}
-                    {project.repoUrl && (
-                      <a
-                        href={project.repoUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="btn btn-ghost"
-                        style={{ minHeight: '38px' }}
-                        aria-label={`Repositorio GitHub de ${project.title}`}
-                      >
-                        <Code2 size={14} aria-hidden="true" />
-                        GitHub
-                      </a>
-                    )}
-                    {project.model3dId && (
-                      <button
-                        type="button"
-                        className="btn btn-ghost"
-                        style={{ minHeight: '38px' }}
-                        onClick={() => onOpen3D(project.model3dId!)}
-                      >
-                        <Box size={14} aria-hidden="true" />
-                        3D
-                      </button>
-                    )}
-                  </div>
-                </div>
-              </div>
-            </article>
-          ))}
-        </div>
+            <h3 className="group-heading">Software Interactivo y Experimentos Técnicos</h3>
+            <div className="projects-grid-2">
+              {groupTech.map((p) => (
+                <ProjectCard key={p.slug} project={p} onOpenProject={onOpenProject} onOpen3D={onOpen3D} />
+              ))}
+            </div>
+          </>
+        ) : (
+          <div className={filtered.length === 3 ? 'projects-grid-3' : 'projects-grid-2'}>
+            {filtered.map((p) => (
+              <ProjectCard key={p.slug} project={p} onOpenProject={onOpenProject} onOpen3D={onOpen3D} />
+            ))}
+          </div>
+        )}
       </div>
     </section>
   );

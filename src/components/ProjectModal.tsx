@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowRight, Box, ChevronLeft, ChevronRight, Code2, ExternalLink, Gamepad2, Globe, Headphones, X } from 'lucide-react';
+import { ArrowRight, Box, ChevronLeft, ChevronRight, Code2, ExternalLink, Gamepad2, Globe, X } from 'lucide-react';
 import type { PortfolioProject } from '../types/studio';
 import { statusClassName } from '../utils/statusStyle';
 
@@ -8,16 +8,9 @@ interface ProjectModalProps {
   onClose: () => void;
   onNext: () => void;
   onOpen3D: (modelId: string) => void;
-  onOpenAudio: () => void;
 }
 
-export function ProjectModal({
-  project,
-  onClose,
-  onNext,
-  onOpen3D,
-  onOpenAudio,
-}: ProjectModalProps) {
+export function ProjectModal({ project, onClose, onNext, onOpen3D }: ProjectModalProps) {
   const closeRef = useRef<HTMLButtonElement | null>(null);
   const [slideIdx, setSlideIdx] = useState(0);
 
@@ -63,13 +56,13 @@ export function ProjectModal({
       <div className="modal-sheet">
         <div className="modal-head">
           <div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.55rem', flexWrap: 'wrap' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
               <span className="project-cat">
                 {project.categoryLabel} · {project.year}
               </span>
               <span className={statusClassName(project.status)}>{project.status}</span>
             </div>
-            <h3 id="project-modal-title" style={{ fontFamily: 'var(--font-display)', fontSize: '1.3rem', margin: '0.2rem 0 0' }}>
+            <h3 id="project-modal-title" style={{ fontFamily: 'var(--font-display)', fontSize: '1.25rem', margin: '0.2rem 0 0' }}>
               {project.title}
             </h3>
           </div>
@@ -81,22 +74,74 @@ export function ProjectModal({
         </div>
 
         <div className="modal-body">
-          {/* Galería grande protagonista */}
+          {/* Resumen breve + enlaces directos inmediatamente visibles (cero fatiga en móvil) */}
+          <p style={{ margin: 0, fontSize: '0.95rem', color: 'var(--ink)' }}>
+            {project.shortDesc} <strong>Mi aporte:</strong> {project.role}. <span style={{ color: 'var(--ink-secondary)' }}>{project.details.result}</span>
+          </p>
+
+          <p style={{ margin: 0, fontFamily: 'var(--font-mono)', fontSize: '0.76rem', color: 'var(--ink-muted)' }}>
+            {project.stack} · {project.platform}
+          </p>
+
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.55rem' }}>
+            {project.playUrl && (
+              <a href={project.playUrl} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
+                <Gamepad2 size={16} aria-hidden="true" />
+                {project.playLabel ?? 'Jugar en itch.io'}
+                <ExternalLink size={14} aria-hidden="true" />
+              </a>
+            )}
+            {project.liveUrl && (
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={project.playUrl ? 'btn btn-secondary' : 'btn btn-primary'}
+              >
+                <Globe size={16} aria-hidden="true" />
+                {project.liveLabel ?? 'Ver demo en vivo'}
+                <ExternalLink size={14} aria-hidden="true" />
+              </a>
+            )}
+            {project.repoUrl && (
+              <a href={project.repoUrl} target="_blank" rel="noopener noreferrer" className="btn btn-secondary">
+                <Code2 size={16} aria-hidden="true" />
+                Código en GitHub
+                <ExternalLink size={14} aria-hidden="true" />
+              </a>
+            )}
+            {project.model3dId && (
+              <button
+                type="button"
+                className="btn btn-secondary"
+                onClick={() => {
+                  const id = project.model3dId!;
+                  onClose();
+                  onOpen3D(id);
+                }}
+              >
+                <Box size={16} aria-hidden="true" />
+                Abrir modelo 3D
+              </button>
+            )}
+          </div>
+
+          {/* Galería visual limpia */}
           {activeSlide && (
             <figure style={{ margin: 0 }}>
               <div
                 style={{
                   position: 'relative',
-                  borderRadius: '14px',
+                  borderRadius: '12px',
                   overflow: 'hidden',
                   border: '1px solid var(--border)',
-                  background: '#101513',
+                  background: '#0d1016',
                 }}
               >
                 <img
                   src={activeSlide.src}
                   alt={activeSlide.alt}
-                  style={{ width: '100%', maxHeight: '440px', objectFit: 'contain', marginInline: 'auto' }}
+                  style={{ width: '100%', maxHeight: '380px', objectFit: 'contain', marginInline: 'auto' }}
                 />
 
                 {project.gallery.length > 1 && (
@@ -104,7 +149,7 @@ export function ProjectModal({
                     <button
                       type="button"
                       className="icon-btn"
-                      style={{ position: 'absolute', left: '0.75rem', top: '50%', transform: 'translateY(-50%)' }}
+                      style={{ position: 'absolute', left: '0.6rem', top: '50%', transform: 'translateY(-50%)' }}
                       aria-label="Imagen anterior"
                       onClick={() => setSlideIdx((i) => (i - 1 + project.gallery.length) % project.gallery.length)}
                     >
@@ -113,7 +158,7 @@ export function ProjectModal({
                     <button
                       type="button"
                       className="icon-btn"
-                      style={{ position: 'absolute', right: '0.75rem', top: '50%', transform: 'translateY(-50%)' }}
+                      style={{ position: 'absolute', right: '0.6rem', top: '50%', transform: 'translateY(-50%)' }}
                       aria-label="Imagen siguiente"
                       onClick={() => setSlideIdx((i) => (i + 1) % project.gallery.length)}
                     >
@@ -123,149 +168,50 @@ export function ProjectModal({
                 )}
               </div>
 
-              <figcaption style={{ marginTop: '0.55rem', display: 'flex', justifyContent: 'space-between', gap: '1rem', fontSize: '0.84rem', color: 'var(--ink-muted)', flexWrap: 'wrap' }}>
+              <figcaption style={{ marginTop: '0.45rem', display: 'flex', justifyContent: 'space-between', gap: '0.75rem', fontSize: '0.82rem', color: 'var(--ink-muted)', flexWrap: 'wrap' }}>
                 <span>{activeSlide.caption}</span>
                 {project.gallery.length > 1 && (
-                  <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.74rem' }}>
+                  <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.72rem' }}>
                     {slideIdx + 1} / {project.gallery.length}
                   </span>
                 )}
               </figcaption>
-
-              {project.gallery.length > 1 && (
-                <div style={{ display: 'flex', gap: '0.5rem', marginTop: '0.65rem', flexWrap: 'wrap' }}>
-                  {project.gallery.map((g, idx) => (
-                    <button
-                      key={g.src}
-                      type="button"
-                      onClick={() => setSlideIdx(idx)}
-                      aria-label={`Ver captura ${idx + 1}`}
-                      style={{
-                        padding: 0,
-                        width: '84px',
-                        height: '52px',
-                        borderRadius: '8px',
-                        overflow: 'hidden',
-                        border: idx === slideIdx ? '2.5px solid var(--brand)' : '1px solid var(--border)',
-                        background: '#101513',
-                      }}
-                    >
-                      <img src={g.src} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-                    </button>
-                  ))}
-                </div>
-              )}
             </figure>
           )}
 
-          {/* Ficha técnica compacta */}
-          <div className="spec-row">
-            <div className="spec-item">
-              <small>Mi aporte</small>
-              <strong>{project.role}</strong>
+          {/* Detalles técnicos opcionales (plegados por defecto para evitar fatiga visual) */}
+          <details className="modal-tech-details">
+            <summary>Ver detalles técnicos y alcance del proyecto</summary>
+            <div className="detail-grid">
+              <div className="detail-box">
+                <h4>Reto</h4>
+                <p>{project.details.challenge}</p>
+              </div>
+              <div className="detail-box">
+                <h4>Solución</h4>
+                <p>{project.details.solution}</p>
+              </div>
+              <div className="detail-box">
+                <h4>Evidencia</h4>
+                <p>{project.verifiedMetric}</p>
+              </div>
+              <div className="detail-box">
+                <h4>Alcance actual</h4>
+                <p>{project.details.limitations}</p>
+              </div>
             </div>
-            <div className="spec-item">
-              <small>Tecnologías</small>
-              <strong>{project.stack}</strong>
-            </div>
-            <div className="spec-item">
-              <small>Plataforma</small>
-              <strong>{project.platform}</strong>
-            </div>
-            <div className="spec-item">
-              <small>Evidencia</small>
-              <strong>{project.verifiedMetric}</strong>
-            </div>
-          </div>
-
-          <div className="detail-grid">
-            <div className="detail-box">
-              <h4>Reto</h4>
-              <p>{project.details.challenge}</p>
-            </div>
-            <div className="detail-box">
-              <h4>Solución técnica y creativa</h4>
-              <p>{project.details.solution}</p>
-            </div>
-            <div className="detail-box">
-              <h4>Resultado verificable</h4>
-              <p>{project.details.result}</p>
-            </div>
-            <div className="detail-box">
-              <h4>Alcance y pendientes</h4>
-              <p>{project.details.limitations}</p>
-            </div>
-          </div>
+          </details>
 
           {project.details.ipNotice && (
-            <p style={{ margin: 0, fontFamily: 'var(--font-mono)', fontSize: '0.75rem', color: 'var(--ink-muted)' }}>
+            <p style={{ margin: 0, fontFamily: 'var(--font-mono)', fontSize: '0.73rem', color: 'var(--ink-muted)' }}>
               Nota IP: {project.details.ipNotice}
             </p>
           )}
 
-          <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '0.65rem', paddingTop: '0.85rem', borderTop: '1px solid var(--border)' }}>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
-              {project.playUrl && (
-                <a
-                  href={project.playUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn btn-primary"
-                >
-                  <Gamepad2 size={16} aria-hidden="true" />
-                  {project.playLabel ?? 'Jugar en itch.io'}
-                  <ExternalLink size={14} aria-hidden="true" />
-                </a>
-              )}
-              {project.liveUrl && (
-                <a
-                  href={project.liveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={project.playUrl ? 'btn btn-secondary' : 'btn btn-primary'}
-                >
-                  <Globe size={16} aria-hidden="true" />
-                  {project.liveLabel ?? 'Ver demo en vivo'}
-                  <ExternalLink size={14} aria-hidden="true" />
-                </a>
-              )}
-              {project.repoUrl && (
-                <a
-                  href={project.repoUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn btn-secondary"
-                >
-                  <Code2 size={16} aria-hidden="true" />
-                  Código en GitHub
-                  <ExternalLink size={14} aria-hidden="true" />
-                </a>
-              )}
-              {project.model3dId && (
-                <button
-                  type="button"
-                  className="btn btn-secondary"
-                  onClick={() => {
-                    const id = project.model3dId!;
-                    onClose();
-                    onOpen3D(id);
-                  }}
-                >
-                  <Box size={16} aria-hidden="true" />
-                  Abrir modelo 3D
-                </button>
-              )}
-              {project.audioSampleId && (
-                <button type="button" className="btn btn-secondary" onClick={onOpenAudio}>
-                  <Headphones size={16} aria-hidden="true" />
-                  Pista original
-                </button>
-              )}
-            </div>
-
+          <div style={{ display: 'flex', justifyContent: 'flex-end', paddingTop: '0.5rem', borderTop: '1px solid var(--border)' }}>
             <button type="button" className="btn btn-secondary" onClick={onNext}>
               Siguiente proyecto
-              <ArrowRight size={16} aria-hidden="true" />
+              <ArrowRight size={15} aria-hidden="true" />
             </button>
           </div>
         </div>
